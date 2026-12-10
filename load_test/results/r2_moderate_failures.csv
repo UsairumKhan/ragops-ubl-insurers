@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [simulated],"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",95,2026-12-10T17:53:10Z,2026-12-10T17:53:29Z
+GET,/health,RemoteDisconnected('Remote end closed connection without response'),12,2026-12-10T17:53:06Z,2026-12-10T17:53:06Z
+POST,/query [simulated],RemoteDisconnected('Remote end closed connection without response'),48,2026-12-10T17:53:06Z,2026-12-10T17:53:07Z
+GET,/health,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",30,2026-12-10T17:53:11Z,2026-12-10T17:53:28Z

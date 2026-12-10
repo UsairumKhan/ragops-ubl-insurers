@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [simulated],"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",384,2026-12-10T17:54:17Z,2026-12-10T17:54:37Z
+GET,/health,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",93,2026-12-10T17:54:17Z,2026-12-10T17:54:37Z

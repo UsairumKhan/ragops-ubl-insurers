@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/health,RemoteDisconnected('Remote end closed connection without response'),1,2026-12-10T17:49:11Z,2026-12-10T17:49:11Z
+POST,/query [simulated],RemoteDisconnected('Remote end closed connection without response'),19,2026-12-10T17:49:10Z,2026-12-10T17:49:11Z

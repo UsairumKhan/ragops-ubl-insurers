@@ -1,0 +1,9 @@
+{
+  "abstention_irrelevant": "PASS",
+  "invalid_document_handled": "PASS",
+  "duplicate_prevented": "PASS",
+  "embedding_replica_failover": "PASS",
+  "qdrant_node_failover": "PASS",
+  "llm_backend_outage_graceful_503": "PASS (HTTP 503 during outage, recovered after restart)",
+  "high_load_backpressure": "PASS (30x 200, 0x 429)"
+}

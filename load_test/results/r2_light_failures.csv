@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [simulated],RemoteDisconnected('Remote end closed connection without response'),11,2026-12-10T17:52:37Z,2026-12-10T17:52:37Z
