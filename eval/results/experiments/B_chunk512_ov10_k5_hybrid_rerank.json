@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "id": "SF01",
+      "category": "simple_factual",
+      "question": "What risks are covered under Section 1 (Loss or Damage) of the motor insurance policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 5.534,
+      "timings_ms": {
+        "embedding": 65.07,
+        "retrieval": 3509.88,
+        "generation": 1931.2,
+        "total": 5506.4
+      },
+      "tokens": {
+        "input": 2271,
+        "output": 62
+      },
+      "cost_usd": 0.00037785,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF02",
+      "category": "simple_factual",
+      "question": "Does motor insurance cover damage caused by flooding?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 3.114,
+      "timings_ms": {
+        "embedding": 25.47,
+        "retrieval": 3011.76,
+        "generation": 64.62,
+        "total": 3102.09
+      },
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "cost_usd": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.2,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF03",
+      "category": "simple_factual",
+      "question": "What is the maximum medical expenses limit per accident under Section III of the motor insurance policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 2.667,
+      "timings_ms": {
+        "embedding": 16.06,
+        "retrieval": 2603.93,
+        "generation": 39.08,
+        "total": 2659.29
+      },
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "cost_usd": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    }
+  ]
+}

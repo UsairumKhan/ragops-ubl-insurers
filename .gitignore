@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+*.env.local
+
+# Runtime logs & local volumes
+logs/
+qdrant_data/
+
+# NOTE: eval/results/ and load_test/results/ are intentionally NOT ignored;
+# the assignment requires evaluation and load-test results in the repository.
+
+# Local scratch/debug helpers (temp scripts used during development)
+_*.py
+_*.txt
+_threshold_calibration.json
+
+# OS
+.DS_Store
+Thumbs.db

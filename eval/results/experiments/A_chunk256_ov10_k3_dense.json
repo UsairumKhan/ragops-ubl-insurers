@@ -1,0 +1,539 @@
+{
+  "summary": {
+    "total_questions": 20,
+    "answerable_count": 20,
+    "avg_faithfulness": 0.925,
+    "avg_answer_relevancy": 0.8325,
+    "avg_context_precision": 0.7117,
+    "avg_context_recall": 0.4775,
+    "avg_answer_correctness": 0.79,
+    "unanswerable_abstention_accuracy": 0.0,
+    "irrelevant_abstention_accuracy": 0.0,
+    "overall_abstention_accuracy": 0.0,
+    "avg_latency_s": 3.108,
+    "p95_latency_s": 6.105,
+    "total_cost_usd": 0.004599
+  },
+  "rows": [
+    {
+      "id": "SF01",
+      "category": "simple_factual",
+      "question": "What risks are covered under Section 1 (Loss or Damage) of the motor insurance policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 2.032,
+      "timings_ms": {
+        "embedding": 53.84,
+        "retrieval": 44.97,
+        "generation": 1908.67,
+        "total": 2007.75
+      },
+      "tokens": {
+        "input": 1241,
+        "output": 51
+      },
+      "cost_usd": 0.00021675,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.67,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF02",
+      "category": "simple_factual",
+      "question": "Does motor insurance cover damage caused by flooding?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 5.835,
+      "timings_ms": {
+        "embedding": 25.45,
+        "retrieval": 37.51,
+        "generation": 5764.54,
+        "total": 5827.7
+      },
+      "tokens": {
+        "input": 1231,
+        "output": 24
+      },
+      "cost_usd": 0.00019905,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.715,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF03",
+      "category": "simple_factual",
+      "question": "What is the maximum medical expenses limit per accident under Section III of the motor insurance policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 2.211,
+      "timings_ms": {
+        "embedding": 17.15,
+        "retrieval": 38.71,
+        "generation": 2133.1,
+        "total": 2189.14
+      },
+      "tokens": {
+        "input": 1118,
+        "output": 33
+      },
+      "cost_usd": 0.0001875,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.7,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF04",
+      "category": "simple_factual",
+      "question": "What depreciation percentage applies to replacement parts for a vehicle aged 25 to 36 months under motor insurance?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.308,
+      "timings_ms": {
+        "embedding": 26.09,
+        "retrieval": 37.41,
+        "generation": 2238.85,
+        "total": 2302.56
+      },
+      "tokens": {
+        "input": 1063,
+        "output": 50
+      },
+      "cost_usd": 0.00018945,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "For a vehicle aged 25 to 36 months, the depreciation percentage applied on all replacements (including glass and plastic items) is 30% [Source: Motor-Insurance-Policy-Wording.pdf, Page 3]."
+    },
+    {
+      "id": "SF05",
+      "category": "simple_factual",
+      "question": "What is the maximum repair cost an insured can authorize without prior approval under the motor insurance policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.17,
+      "timings_ms": {
+        "embedding": 27.39,
+        "retrieval": 39.33,
+        "generation": 2097.19,
+        "total": 2164.17
+      },
+      "tokens": {
+        "input": 1220,
+        "output": 45
+      },
+      "cost_usd": 0.00021,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "The insured may authorize the repair of the motor car provided that the estimated cost of such repair does not exceed Rs. 500 [Source: Motor-Insurance-Policy-Wording.pdf, Page 1]."
+    },
+    {
+      "id": "SF06",
+      "category": "simple_factual",
+      "question": "What is the deductible excess for earthquake loss or damage under the home insurance policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.948,
+      "timings_ms": {
+        "embedding": 19.32,
+        "retrieval": 28.71,
+        "generation": 2895.17,
+        "total": 2943.37
+      },
+      "tokens": {
+        "input": 761,
+        "output": 57
+      },
+      "cost_usd": 0.00014835,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "Each and every loss under the policy caused by earthquake (other than loss or damage by Fire so caused) shall be subject to a deductible of Rs. 15,000/- [Source: Home-Insurance-Policy-Wording.pdf, Pag"
+    },
+    {
+      "id": "SF07",
+      "category": "simple_factual",
+      "question": "What perils are covered under the Atmospheric Disturbance Clause in the home insurance policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.759,
+      "timings_ms": {
+        "embedding": 17.4,
+        "retrieval": 32.3,
+        "generation": 2704.39,
+        "total": 2754.28
+      },
+      "tokens": {
+        "input": 806,
+        "output": 246
+      },
+      "cost_usd": 0.0002685,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.8,
+      "answer_correctness": 0.9,
+      "answer_preview": "Under the Atmospheric Disturbance Clause, the insurance extends to include loss or damage to the property described in the schedule directly caused by:\n\n* **A.** Hail, Snow, Wind, Hurricane, Cyclone, "
+    },
+    {
+      "id": "SF08",
+      "category": "simple_factual",
+      "question": "Does international travel insurance cover medical emergencies and hospitalization abroad?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 5.204,
+      "timings_ms": {
+        "embedding": 22.18,
+        "retrieval": 27.91,
+        "generation": 5150.62,
+        "total": 5200.87
+      },
+      "tokens": {
+        "input": 1075,
+        "output": 29
+      },
+      "cost_usd": 0.00017865,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.766,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF09",
+      "category": "simple_factual",
+      "question": "What is the maximum insured age and maximum trip duration under the domestic air travel policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 2.045,
+      "timings_ms": {
+        "embedding": 21.91,
+        "retrieval": 28.37,
+        "generation": 1986.86,
+        "total": 2037.34
+      },
+      "tokens": {
+        "input": 1033,
+        "output": 68
+      },
+      "cost_usd": 0.00019575,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.7,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF10",
+      "category": "simple_factual",
+      "question": "What is the maximum insured age and trip duration under the international travel policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 7.262,
+      "timings_ms": {
+        "embedding": 34.96,
+        "retrieval": 30.4,
+        "generation": 7191.74,
+        "total": 7257.31
+      },
+      "tokens": {
+        "input": 1105,
+        "output": 31
+      },
+      "cost_usd": 0.00018435,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.735,
+      "context_recall": 0.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "SF11",
+      "category": "simple_factual",
+      "question": "What is the maximum advance offered if an insured loses their credit card abroad under the international travel policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.136,
+      "timings_ms": {
+        "embedding": 36.27,
+        "retrieval": 26.38,
+        "generation": 2066.61,
+        "total": 2129.38
+      },
+      "tokens": {
+        "input": 1127,
+        "output": 39
+      },
+      "cost_usd": 0.00019245,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "The Company will advance funds on behalf of an Insured up to USD 1,000 [Source: Policy-Wording-ScheduleEx.-Countries.pdf, Page 3]."
+    },
+    {
+      "id": "SF12",
+      "category": "simple_factual",
+      "question": "What is the maximum limit for loss of passport expenses under the international travel policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 6.105,
+      "timings_ms": {
+        "embedding": 27.41,
+        "retrieval": 29.97,
+        "generation": 6043.48,
+        "total": 6100.99
+      },
+      "tokens": {
+        "input": 1245,
+        "output": 37
+      },
+      "cost_usd": 0.00020895,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "The maximum limit of the expenses for the loss of passport benefit is USD 300 [Source: Policy-Wording-ScheduleEx.-Countries.pdf, Page 6]."
+    },
+    {
+      "id": "SF13",
+      "category": "simple_factual",
+      "question": "What compensation limit applies to forcible snatching of CNIC or driving license under the domestic air travel policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 4.607,
+      "timings_ms": {
+        "embedding": 31.77,
+        "retrieval": 31.0,
+        "generation": 4538.27,
+        "total": 4601.17
+      },
+      "tokens": {
+        "input": 1111,
+        "output": 63
+      },
+      "cost_usd": 0.00020445,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.73,
+      "context_recall": 0.8,
+      "answer_correctness": 1.0,
+      "answer_preview": "The company shall compensate the insured for the loss of mentioned personal documents (CNIC and/or Driving License) forcibly snatched whilst on a trip during the policy period, not exceeding PKR 1,000"
+    },
+    {
+      "id": "SF14",
+      "category": "simple_factual",
+      "question": "What percentage of the accidental death sum insured is payable for loss of one eye or loss of speech under the domestic air travel policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.346,
+      "timings_ms": {
+        "embedding": 28.54,
+        "retrieval": 24.49,
+        "generation": 2288.58,
+        "total": 2341.75
+      },
+      "tokens": {
+        "input": 1199,
+        "output": 84
+      },
+      "cost_usd": 0.00023025,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_correctness": 1.0,
+      "answer_preview": "Based on the Domestic Air Travel Policy Wording, the percentages of the Accidental Death Sum Insured payable are:\n* Loss of one eye: 50% [Source: Domestic-Air-Travel-Policy-Wording.pdf, Page 4]\n* Loss"
+    },
+    {
+      "id": "SF15",
+      "category": "simple_factual",
+      "question": "Within what period must a claim be filed after becoming due under the 24/7 Muhafiz Personal Accident policy?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 1.965,
+      "timings_ms": {
+        "embedding": 40.36,
+        "retrieval": 40.52,
+        "generation": 1880.05,
+        "total": 1961.06
+      },
+      "tokens": {
+        "input": 1195,
+        "output": 53
+      },
+      "cost_usd": 0.00021105,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.717,
+      "context_recall": 0.8,
+      "answer_correctness": 1.0,
+      "answer_preview": "No sum payable under the policy shall carry interest, and the Company shall cease to be liable for any such sum unless claimed within one year after it has become due [Source: Personal-Accident-Insura"
+    },
+    {
+      "id": "SF16",
+      "category": "simple_factual",
+      "question": "Which external forums can a policyholder approach in Pakistan if UBL Insurers fails to resolve a complaint?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.427,
+      "timings_ms": {
+        "embedding": 13.3,
+        "retrieval": 23.45,
+        "generation": 2375.28,
+        "total": 2412.16
+      },
+      "tokens": {
+        "input": 1359,
+        "output": 646
+      },
+      "cost_usd": 0.00059145,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.8,
+      "context_precision": 0.5,
+      "context_recall": 0.3,
+      "answer_correctness": 0.4,
+      "answer_preview": "If the insurance company fails to address your grievance, you may file your complaint with the following external independent forums:\n\n1. **Federal Insurance Ombudsman (FIO)** [Source: Domestic-Air-Tr"
+    },
+    {
+      "id": "CC01",
+      "category": "complex_conditional",
+      "question": "Does home insurance cover theft? What conditions apply?",
+      "abstained": false,
+      "expected_abstain": false,
+      "abstention_correct": true,
+      "latency_s": 2.449,
+      "timings_ms": {
+        "embedding": 23.42,
+        "retrieval": 34.05,
+        "generation": 2387.1,
+        "total": 2444.69
+      },
+      "tokens": {
+        "input": 1117,
+        "output": 274
+      },
+      "cost_usd": 0.00033195,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.85,
+      "context_precision": 0.5,
+      "context_recall": 0.35,
+      "answer_correctness": 0.5,
+      "answer_preview": "Yes, home insurance covers loss of the property insured or any part thereof (whilst contained in the described premises) by theft consequent upon actual forcible and feloniously concealed thereon, as "
+    },
+    {
+      "id": "CC02",
+      "category": "complex_conditional",
+      "question": "Under what circumstances can an insurance claim be rejected or forfeited across UBL policies?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 2.033,
+      "timings_ms": {
+        "embedding": 32.82,
+        "retrieval": 43.95,
+        "generation": 1952.07,
+        "total": 2028.94
+      },
+      "tokens": {
+        "input": 1044,
+        "output": 125
+      },
+      "cost_usd": 0.0002316,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "CC03",
+      "category": "complex_conditional",
+      "question": "When are tyres and batteries covered under the motor insurance policy and what limit applies?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 1.993,
+      "timings_ms": {
+        "embedding": 38.75,
+        "retrieval": 52.58,
+        "generation": 1897.1,
+        "total": 1988.58
+      },
+      "tokens": {
+        "input": 1212,
+        "output": 32
+      },
+      "cost_usd": 0.000201,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    },
+    {
+      "id": "CC04",
+      "category": "complex_conditional",
+      "question": "What conditions must be met for a delayed departure claim under the domestic air travel policy vs the international travel policy?",
+      "abstained": true,
+      "expected_abstain": false,
+      "abstention_correct": false,
+      "latency_s": 1.326,
+      "timings_ms": {
+        "embedding": 29.13,
+        "retrieval": 49.01,
+        "generation": 1243.99,
+        "total": 1322.33
+      },
+      "tokens": {
+        "input": 1045,
+        "output": 101
+      },
+      "cost_usd": 0.00021735,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.5,
+      "context_recall": 0.5,
+      "answer_correctness": 0.0,
+      "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
+    }
+  ]
+}

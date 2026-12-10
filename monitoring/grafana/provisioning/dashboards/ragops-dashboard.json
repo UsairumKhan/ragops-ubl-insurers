@@ -1,0 +1,151 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" } },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "targets": [
+        { "expr": "sum(rate(rag_requests_total{service=\"gateway\",endpoint=\"/query\"}[1m]))", "legendFormat": "Queries/sec" }
+      ],
+      "title": "Query Throughput (RPS)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(rag_request_duration_seconds_bucket{service=\"gateway\",endpoint=\"/query\"}[2m])) by (le))", "legendFormat": "P50" },
+        { "expr": "histogram_quantile(0.95, sum(rate(rag_request_duration_seconds_bucket{service=\"gateway\",endpoint=\"/query\"}[2m])) by (le))", "legendFormat": "P95" },
+        { "expr": "histogram_quantile(0.99, sum(rate(rag_request_duration_seconds_bucket{service=\"gateway\",endpoint=\"/query\"}[2m])) by (le))", "legendFormat": "P99" }
+      ],
+      "title": "End-to-End Latency (P50 / P95 / P99)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(rag_stage_duration_seconds_bucket[2m])) by (le, stage))", "legendFormat": "{{stage}} P95" }
+      ],
+      "title": "Stage Latency Breakdown (P95)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit" } },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "id": 4,
+      "targets": [
+        { "expr": "sum(rate(rag_requests_total{status=~\"5..\"}[2m])) / clamp_min(sum(rate(rag_requests_total[2m])), 1)", "legendFormat": "5xx Error Rate" }
+      ],
+      "title": "Error Rate (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percent" } },
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 6 },
+      "id": 5,
+      "targets": [
+        { "expr": "rag_service_cpu_percent", "legendFormat": "{{service}} ({{replica}})" }
+      ],
+      "title": "CPU Utilization per Service (%)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 6 },
+      "id": 6,
+      "targets": [
+        { "expr": "rag_service_memory_bytes", "legendFormat": "{{service}} ({{replica}})" }
+      ],
+      "title": "Memory Utilization per Service (RSS)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 6 },
+      "id": 7,
+      "targets": [
+        { "expr": "sum(rag_llm_tokens_total) by (direction, model)", "legendFormat": "{{model}} ({{direction}})" }
+      ],
+      "title": "LLM Token Consumption",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 12 },
+      "id": 8,
+      "targets": [
+        { "expr": "sum(rag_llm_cost_usd_total)", "legendFormat": "Total Cost USD" }
+      ],
+      "title": "Estimated LLM API Cost (USD)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 12 },
+      "id": 9,
+      "targets": [
+        { "expr": "max(rag_qdrant_vector_count)", "legendFormat": "Indexed Vectors" }
+      ],
+      "title": "Qdrant Vector Count",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 12 },
+      "id": 10,
+      "targets": [
+        { "expr": "sum(rate(rag_ingestion_chunks_total[1m]))", "legendFormat": "Chunks/sec" }
+      ],
+      "title": "Ingestion Throughput (Chunks/s)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 12 },
+      "id": 11,
+      "targets": [
+        { "expr": "rag_qdrant_node_up", "legendFormat": "{{node}}" }
+      ],
+      "title": "Qdrant Cluster Node Health",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 17 },
+      "id": 12,
+      "options": { "dedupStrategy": "none", "enableLogDetails": true, "showLabels": true, "showTime": true },
+      "targets": [
+        { "expr": "{job=\"ragops\"}", "refId": "A" }
+      ],
+      "title": "Centralized Structured Logs (Loki)",
+      "type": "logs"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["ragops", "mlops"],
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "RAGOps Production Monitoring & Logs",
+  "uid": "ragops-main"
+}

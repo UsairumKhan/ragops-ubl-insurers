@@ -1,0 +1,38 @@
+groups:
+  - name: ragops_alerts
+    rules:
+      - alert: HighQueryLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(rag_request_duration_seconds_bucket{service="gateway",endpoint="/query"}[2m])) by (le)) > 5.0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 end-to-end query latency (> 5s)"
+          description: "P95 latency on gateway /query exceeded 5s for 1 minute (current: {{ $value | printf \"%.2f\" }}s)."
+
+      - alert: HighErrorRate
+        expr: (sum(rate(rag_requests_total{status=~"5.."}[2m])) / clamp_min(sum(rate(rag_requests_total[2m])), 1)) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate (> 5%)"
+          description: "Service 5xx error rate exceeded 5% over the last 2 minutes."
+
+      - alert: ServiceUnavailable
+        expr: up{job=~"gateway|embedding|retrieval|generation|ingestion"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "RAGOps service instance down: {{ $labels.job }} ({{ $labels.instance }})"
+          description: "Prometheus cannot scrape {{ $labels.job }} at {{ $labels.instance }}."
+
+      - alert: QdrantNodeDown
+        expr: rag_qdrant_node_up == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Qdrant cluster node unreachable: {{ $labels.node }}"
+          description: "Retrieval service reported Qdrant node {{ $labels.node }} unreachable."

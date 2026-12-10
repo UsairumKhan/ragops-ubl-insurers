@@ -1,0 +1,37 @@
+flowchart LR
+    User["Client / Locust / Eval Scripts"] --> Nginx["API Gateway (Nginx :8000)<br/>Load Balancing + Rate/Conn Backpressure"]
+
+    subgraph Online["Online Query Pipeline (Stateless, Horizontally Scaled)"]
+        Nginx --> GW["Gateway Service (FastAPI :8000)<br/>1..4 Replicas"]
+        GW -->|Embed Query| EMB["Embedding Service (:8001)<br/>BGE-small-en-v1.5 + BM25<br/>1..4 Replicas"]
+        GW -->|Retrieve| RET["Retrieval Service (:8002)<br/>Hybrid RRF + CrossEncoder<br/>1..4 Replicas"]
+        GW -->|Generate| GEN["Generation Service (:8003)<br/>Gemini / Groq / OpenAI / Sim<br/>1..4 Replicas"]
+        GW -.->|Query Cache| REDIS[("Redis Cache :6379")]
+        EMB -.->|Embedding Cache| REDIS
+    end
+
+    subgraph VectorDB["Distributed Vector Store"]
+        Q1[("Qdrant Node 1 :6333<br/>Shards + Replicas")]
+        Q2[("Qdrant Node 2 :6336<br/>Shards + Replicas")]
+        Q1 <-->|P2P Replication :6335| Q2
+    end
+
+    RET -->|Failover Query| Q1
+    RET -->|Failover Query| Q2
+
+    subgraph Offline["Offline Ingestion Pipeline (Isolated)"]
+        PDFs["UBL Policy PDFs (/data/raw)"] --> ING["Ingestion Workers (:8004)<br/>PyMuPDF + RapidOCR + Chunking<br/>SHA-256 Dedup & Versioning"]
+        ING -->|Batch Embed| EMB
+        ING -->|Upsert Vectors| Q1
+    end
+
+    subgraph Observability["Monitoring & Centralized Logging"]
+        PROM["Prometheus :9090<br/>DNS SD + Alert Rules"] -->|Metrics| GRAF["Grafana :3000<br/>Dashboards & Alerts"]
+        LOGS["Shared JSON Logs (/logs/*.jsonl)"] --> TAIL["Promtail"] --> LOKI["Loki :3100"] --> GRAF
+    end
+
+    Online -.->|/metrics| PROM
+    Offline -.->|/metrics| PROM
+    VectorDB -.->|/metrics| PROM
+    Online -.->|JSON Logs| LOGS
+    Offline -.->|JSON Logs| LOGS

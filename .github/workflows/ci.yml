@@ -1,0 +1,38 @@
+name: RAGOps CI & Quality Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install pytest pydantic httpx fastapi prometheus-client psutil pymupdf
+      - name: Run unit tests
+        run: pytest tests/test_unit.py -v
+      - name: Validate evaluation dataset schema (50+ questions)
+        run: |
+          python -c "
+          import json
+          data = json.load(open('eval/dataset.json', encoding='utf-8'))
+          assert len(data) >= 50, f'Expected >=50 questions, got {len(data)}'
+          cats = {}
+          for item in data:
+              cats[item['category']] = cats.get(item['category'], 0) + 1
+          print('Dataset categories:', cats)
+          assert cats.get('simple_factual', 0) >= 15
+          assert cats.get('complex_conditional', 0) >= 10
+          assert cats.get('cross_document', 0) >= 10
+          assert cats.get('exclusions_limitations', 0) >= 5
+          assert cats.get('unanswerable', 0) >= 5
+          assert cats.get('irrelevant', 0) >= 5
+          "
+      - name: Check Docker Compose syntax
+        run: docker compose config -q

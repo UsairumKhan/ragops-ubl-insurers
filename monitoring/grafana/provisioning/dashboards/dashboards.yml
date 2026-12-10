@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: RAGOps Dashboards
+    orgId: 1
+    folder: RAGOps
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
