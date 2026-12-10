@@ -149,6 +149,14 @@ def main() -> None:
     exp_file = Path("eval/results/experiments/experiment_comparison.json")
     if exp_file.exists():
         exps = json.loads(exp_file.read_text(encoding="utf-8"))
+        story.append(
+            Paragraph(
+                "Every configuration indexed the identical five-document corpus (fresh collection, verified complete) and "
+                "was scored with the same Gemini judge prompt on the first 20 answerable questions (15 simple factual, "
+                "5 complex/conditional); the sample is bounded to keep judge-API cost and runtime practical.",
+                body,
+            )
+        )
         rows = [["Config", "Chunks", "Faith.", "Relev.", "Prec.", "Recall", "Correct.", "Avg Lat."]]
         for x in exps:
             rows.append([

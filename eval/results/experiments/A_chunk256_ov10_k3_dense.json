@@ -2,17 +2,17 @@
   "summary": {
     "total_questions": 20,
     "answerable_count": 20,
-    "avg_faithfulness": 0.925,
-    "avg_answer_relevancy": 0.8325,
-    "avg_context_precision": 0.7117,
-    "avg_context_recall": 0.4775,
-    "avg_answer_correctness": 0.79,
+    "avg_faithfulness": 0.905,
+    "avg_answer_relevancy": 0.5575,
+    "avg_context_precision": 0.4,
+    "avg_context_recall": 0.405,
+    "avg_answer_correctness": 0.4275,
     "unanswerable_abstention_accuracy": 0.0,
     "irrelevant_abstention_accuracy": 0.0,
     "overall_abstention_accuracy": 0.0,
-    "avg_latency_s": 3.108,
-    "p95_latency_s": 6.105,
-    "total_cost_usd": 0.004599
+    "avg_latency_s": 2.347,
+    "p95_latency_s": 3.428,
+    "total_cost_usd": 0.004722
   },
   "rows": [
     {
@@ -22,23 +22,23 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 2.032,
+      "latency_s": 2.105,
       "timings_ms": {
-        "embedding": 53.84,
-        "retrieval": 44.97,
-        "generation": 1908.67,
-        "total": 2007.75
+        "embedding": 13.69,
+        "retrieval": 49.49,
+        "generation": 2016.59,
+        "total": 2079.96
       },
       "tokens": {
         "input": 1241,
-        "output": 51
+        "output": 65
       },
-      "cost_usd": 0.00021675,
+      "cost_usd": 0.00022515,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.67,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -48,23 +48,23 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 5.835,
+      "latency_s": 1.459,
       "timings_ms": {
-        "embedding": 25.45,
-        "retrieval": 37.51,
-        "generation": 5764.54,
-        "total": 5827.7
+        "embedding": 23.6,
+        "retrieval": 49.75,
+        "generation": 1381.0,
+        "total": 1454.49
       },
       "tokens": {
         "input": 1231,
-        "output": 24
+        "output": 21
       },
-      "cost_usd": 0.00019905,
+      "cost_usd": 0.00019725,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.715,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -74,23 +74,23 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 2.211,
+      "latency_s": 1.396,
       "timings_ms": {
-        "embedding": 17.15,
-        "retrieval": 38.71,
-        "generation": 2133.1,
-        "total": 2189.14
+        "embedding": 21.31,
+        "retrieval": 32.0,
+        "generation": 1329.58,
+        "total": 1383.15
       },
       "tokens": {
         "input": 1118,
-        "output": 33
+        "output": 38
       },
-      "cost_usd": 0.0001875,
+      "cost_usd": 0.0001905,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.7,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -100,24 +100,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.308,
+      "latency_s": 1.921,
       "timings_ms": {
-        "embedding": 26.09,
-        "retrieval": 37.41,
-        "generation": 2238.85,
-        "total": 2302.56
+        "embedding": 19.59,
+        "retrieval": 38.39,
+        "generation": 1857.57,
+        "total": 1915.71
       },
       "tokens": {
         "input": 1063,
-        "output": 50
+        "output": 51
       },
-      "cost_usd": 0.00018945,
+      "cost_usd": 0.00019005,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "context_precision": 1.0,
       "context_recall": 1.0,
       "answer_correctness": 1.0,
-      "answer_preview": "For a vehicle aged 25 to 36 months, the depreciation percentage applied on all replacements (including glass and plastic items) is 30% [Source: Motor-Insurance-Policy-Wording.pdf, Page 3]."
+      "answer_preview": "For a vehicle aged 25 to 36 months, the depreciation percentage that applies to all replacements (including glass and plastic items) is 30% [Source: Motor-Insurance-Policy-Wording.pdf, Page 3]."
     },
     {
       "id": "SF05",
@@ -126,12 +126,12 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.17,
+      "latency_s": 1.188,
       "timings_ms": {
-        "embedding": 27.39,
-        "retrieval": 39.33,
-        "generation": 2097.19,
-        "total": 2164.17
+        "embedding": 13.97,
+        "retrieval": 18.3,
+        "generation": 1152.06,
+        "total": 1184.45
       },
       "tokens": {
         "input": 1220,
@@ -142,7 +142,7 @@
       "answer_relevancy": 1.0,
       "context_precision": 1.0,
       "context_recall": 1.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.95,
       "answer_preview": "The insured may authorize the repair of the motor car provided that the estimated cost of such repair does not exceed Rs. 500 [Source: Motor-Insurance-Policy-Wording.pdf, Page 1]."
     },
     {
@@ -152,24 +152,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.948,
+      "latency_s": 1.399,
       "timings_ms": {
-        "embedding": 19.32,
-        "retrieval": 28.71,
-        "generation": 2895.17,
-        "total": 2943.37
+        "embedding": 14.27,
+        "retrieval": 23.51,
+        "generation": 1353.69,
+        "total": 1391.61
       },
       "tokens": {
         "input": 761,
-        "output": 57
+        "output": 56
       },
-      "cost_usd": 0.00014835,
+      "cost_usd": 0.00014775,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "context_precision": 1.0,
       "context_recall": 1.0,
       "answer_correctness": 1.0,
-      "answer_preview": "Each and every loss under the policy caused by earthquake (other than loss or damage by Fire so caused) shall be subject to a deductible of Rs. 15,000/- [Source: Home-Insurance-Policy-Wording.pdf, Pag"
+      "answer_preview": "Each and every loss under the policy caused by earthquake (other than loss or damage by fire so caused) shall be subject to a deductible of Rs.15,000/- [Source: Home-Insurance-Policy-Wording.pdf, Page"
     },
     {
       "id": "SF07",
@@ -178,23 +178,23 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.759,
+      "latency_s": 1.648,
       "timings_ms": {
-        "embedding": 17.4,
-        "retrieval": 32.3,
-        "generation": 2704.39,
-        "total": 2754.28
+        "embedding": 16.96,
+        "retrieval": 50.85,
+        "generation": 1572.96,
+        "total": 1640.93
       },
       "tokens": {
         "input": 806,
-        "output": 246
+        "output": 252
       },
-      "cost_usd": 0.0002685,
-      "faithfulness": 1.0,
+      "cost_usd": 0.0002721,
+      "faithfulness": 0.6,
       "answer_relevancy": 1.0,
-      "context_precision": 1.0,
-      "context_recall": 0.8,
-      "answer_correctness": 0.9,
+      "context_precision": 0.5,
+      "context_recall": 0.6,
+      "answer_correctness": 0.7,
       "answer_preview": "Under the Atmospheric Disturbance Clause, the insurance extends to include loss or damage to the property described in the schedule directly caused by:\n\n* **A.** Hail, Snow, Wind, Hurricane, Cyclone, "
     },
     {
@@ -204,23 +204,23 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 5.204,
+      "latency_s": 1.538,
       "timings_ms": {
-        "embedding": 22.18,
-        "retrieval": 27.91,
-        "generation": 5150.62,
-        "total": 5200.87
+        "embedding": 15.43,
+        "retrieval": 22.09,
+        "generation": 1493.6,
+        "total": 1531.25
       },
       "tokens": {
         "input": 1075,
-        "output": 29
+        "output": 119
       },
-      "cost_usd": 0.00017865,
+      "cost_usd": 0.00023265,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.766,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -230,23 +230,23 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 2.045,
+      "latency_s": 1.257,
       "timings_ms": {
-        "embedding": 21.91,
-        "retrieval": 28.37,
-        "generation": 1986.86,
-        "total": 2037.34
+        "embedding": 13.17,
+        "retrieval": 22.09,
+        "generation": 1216.57,
+        "total": 1251.97
       },
       "tokens": {
         "input": 1033,
-        "output": 68
+        "output": 67
       },
-      "cost_usd": 0.00019575,
+      "cost_usd": 0.00019515,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.7,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -256,12 +256,12 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 7.262,
+      "latency_s": 1.964,
       "timings_ms": {
-        "embedding": 34.96,
-        "retrieval": 30.4,
-        "generation": 7191.74,
-        "total": 7257.31
+        "embedding": 17.08,
+        "retrieval": 37.85,
+        "generation": 1903.56,
+        "total": 1958.67
       },
       "tokens": {
         "input": 1105,
@@ -269,10 +269,10 @@
       },
       "cost_usd": 0.00018435,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
-      "context_precision": 0.735,
+      "answer_relevancy": 0.0,
+      "context_precision": 0.0,
       "context_recall": 0.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.0,
       "answer_preview": "I cannot answer this question based on the available UBL Insurers policy documents. The retrieved policy wording does not contain sufficient relevant information."
     },
     {
@@ -282,24 +282,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.136,
+      "latency_s": 1.98,
       "timings_ms": {
-        "embedding": 36.27,
-        "retrieval": 26.38,
-        "generation": 2066.61,
-        "total": 2129.38
+        "embedding": 25.4,
+        "retrieval": 35.32,
+        "generation": 1914.53,
+        "total": 1975.43
       },
       "tokens": {
         "input": 1127,
-        "output": 39
+        "output": 65
       },
-      "cost_usd": 0.00019245,
+      "cost_usd": 0.00020805,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "context_precision": 1.0,
       "context_recall": 1.0,
-      "answer_correctness": 1.0,
-      "answer_preview": "The Company will advance funds on behalf of an Insured up to USD 1,000 [Source: Policy-Wording-ScheduleEx.-Countries.pdf, Page 3]."
+      "answer_correctness": 0.95,
+      "answer_preview": "Under the international travel policy, if an insured is deprived of cash due to the loss of a credit card during a trip abroad, the Company will advance funds on behalf of the Insured up to USD 1,000 "
     },
     {
       "id": "SF12",
@@ -308,24 +308,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 6.105,
+      "latency_s": 1.779,
       "timings_ms": {
-        "embedding": 27.41,
-        "retrieval": 29.97,
-        "generation": 6043.48,
-        "total": 6100.99
+        "embedding": 16.72,
+        "retrieval": 22.96,
+        "generation": 1734.7,
+        "total": 1774.57
       },
       "tokens": {
         "input": 1245,
-        "output": 37
+        "output": 36
       },
-      "cost_usd": 0.00020895,
+      "cost_usd": 0.00020835,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "context_precision": 1.0,
       "context_recall": 1.0,
       "answer_correctness": 1.0,
-      "answer_preview": "The maximum limit of the expenses for the loss of passport benefit is USD 300 [Source: Policy-Wording-ScheduleEx.-Countries.pdf, Page 6]."
+      "answer_preview": "The maximum limit of expenses for the loss of passport benefit is USD 300 [Source: Policy-Wording-ScheduleEx.-Countries.pdf, Page 6]."
     },
     {
       "id": "SF13",
@@ -334,24 +334,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 4.607,
+      "latency_s": 1.302,
       "timings_ms": {
-        "embedding": 31.77,
-        "retrieval": 31.0,
-        "generation": 4538.27,
-        "total": 4601.17
+        "embedding": 14.53,
+        "retrieval": 27.99,
+        "generation": 1253.73,
+        "total": 1296.43
       },
       "tokens": {
         "input": 1111,
-        "output": 63
+        "output": 54
       },
-      "cost_usd": 0.00020445,
-      "faithfulness": 1.0,
+      "cost_usd": 0.00019905,
+      "faithfulness": 0.5,
       "answer_relevancy": 1.0,
-      "context_precision": 0.73,
-      "context_recall": 0.8,
-      "answer_correctness": 1.0,
-      "answer_preview": "The company shall compensate the insured for the loss of mentioned personal documents (CNIC and/or Driving License) forcibly snatched whilst on a trip during the policy period, not exceeding PKR 1,000"
+      "context_precision": 0.5,
+      "context_recall": 0.0,
+      "answer_correctness": 0.5,
+      "answer_preview": "The compensation limit for the forcible snatching of a CNIC and/or Driving License under the domestic air travel policy is not exceeding PKR 1,000/- [Source: Domestic-Air-Travel-Policy-Wording.pdf, Pa"
     },
     {
       "id": "SF14",
@@ -360,24 +360,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.346,
+      "latency_s": 1.532,
       "timings_ms": {
-        "embedding": 28.54,
-        "retrieval": 24.49,
-        "generation": 2288.58,
-        "total": 2341.75
+        "embedding": 28.16,
+        "retrieval": 23.81,
+        "generation": 1473.65,
+        "total": 1525.85
       },
       "tokens": {
         "input": 1199,
-        "output": 84
+        "output": 83
       },
-      "cost_usd": 0.00023025,
-      "faithfulness": 1.0,
+      "cost_usd": 0.00022965,
+      "faithfulness": 0.0,
       "answer_relevancy": 1.0,
-      "context_precision": 1.0,
-      "context_recall": 1.0,
-      "answer_correctness": 1.0,
-      "answer_preview": "Based on the Domestic Air Travel Policy Wording, the percentages of the Accidental Death Sum Insured payable are:\n* Loss of one eye: 50% [Source: Domestic-Air-Travel-Policy-Wording.pdf, Page 4]\n* Loss"
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_correctness": 0.0,
+      "answer_preview": "Based on the provided Domestic Air Travel Policy Wording, the percentage of the accidental death sum insured payable is:\n- Loss of speech: 50% [Source: Domestic-Air-Travel-Policy-Wording.pdf, Page 4]\n"
     },
     {
       "id": "SF15",
@@ -386,12 +386,12 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 1.965,
+      "latency_s": 9.891,
       "timings_ms": {
-        "embedding": 40.36,
-        "retrieval": 40.52,
-        "generation": 1880.05,
-        "total": 1961.06
+        "embedding": 123.46,
+        "retrieval": 42.04,
+        "generation": 9703.96,
+        "total": 9869.84
       },
       "tokens": {
         "input": 1195,
@@ -400,9 +400,9 @@
       "cost_usd": 0.00021105,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
-      "context_precision": 0.717,
+      "context_precision": 0.5,
       "context_recall": 0.8,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.9,
       "answer_preview": "No sum payable under the policy shall carry interest, and the Company shall cease to be liable for any such sum unless claimed within one year after it has become due [Source: Personal-Accident-Insura"
     },
     {
@@ -412,24 +412,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.427,
+      "latency_s": 3.233,
       "timings_ms": {
-        "embedding": 13.3,
-        "retrieval": 23.45,
-        "generation": 2375.28,
-        "total": 2412.16
+        "embedding": 39.82,
+        "retrieval": 43.22,
+        "generation": 3140.12,
+        "total": 3223.34
       },
       "tokens": {
         "input": 1359,
         "output": 646
       },
       "cost_usd": 0.00059145,
-      "faithfulness": 0.0,
-      "answer_relevancy": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
       "context_precision": 0.5,
-      "context_recall": 0.3,
-      "answer_correctness": 0.4,
-      "answer_preview": "If the insurance company fails to address your grievance, you may file your complaint with the following external independent forums:\n\n1. **Federal Insurance Ombudsman (FIO)** [Source: Domestic-Air-Tr"
+      "context_recall": 0.8,
+      "answer_correctness": 0.9,
+      "answer_preview": "If the insurance company fails to address your grievance, you may file your complaint with the following external independent forums:\n\n1. **FEDERAL INSURANCE OMBUDSMAN** [Source: Domestic-Air-Travel-P"
     },
     {
       "id": "CC01",
@@ -438,24 +438,24 @@
       "abstained": false,
       "expected_abstain": false,
       "abstention_correct": true,
-      "latency_s": 2.449,
+      "latency_s": 3.428,
       "timings_ms": {
-        "embedding": 23.42,
-        "retrieval": 34.05,
-        "generation": 2387.1,
-        "total": 2444.69
+        "embedding": 24.3,
+        "retrieval": 33.84,
+        "generation": 3352.59,
+        "total": 3410.85
       },
       "tokens": {
         "input": 1117,
-        "output": 274
+        "output": 277
       },
-      "cost_usd": 0.00033195,
-      "faithfulness": 0.5,
-      "answer_relevancy": 0.85,
+      "cost_usd": 0.00033375,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.95,
       "context_precision": 0.5,
-      "context_recall": 0.35,
-      "answer_correctness": 0.5,
-      "answer_preview": "Yes, home insurance covers loss of the property insured or any part thereof (whilst contained in the described premises) by theft consequent upon actual forcible and feloniously concealed thereon, as "
+      "context_recall": 0.4,
+      "answer_correctness": 0.65,
+      "answer_preview": "Yes, home insurance covers loss or damage to the property insured or any part thereof contained in the described premises due to theft consequent upon actual forcible and feloniously concealed thereon"
     },
     {
       "id": "CC02",
@@ -464,20 +464,20 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 2.033,
+      "latency_s": 3.122,
       "timings_ms": {
-        "embedding": 32.82,
-        "retrieval": 43.95,
-        "generation": 1952.07,
-        "total": 2028.94
+        "embedding": 29.76,
+        "retrieval": 24.58,
+        "generation": 3061.63,
+        "total": 3116.1
       },
       "tokens": {
         "input": 1044,
-        "output": 125
+        "output": 117
       },
-      "cost_usd": 0.0002316,
+      "cost_usd": 0.0002268,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.0,
+      "answer_relevancy": 0.2,
       "context_precision": 0.0,
       "context_recall": 0.0,
       "answer_correctness": 0.0,
@@ -490,18 +490,18 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 1.993,
+      "latency_s": 2.718,
       "timings_ms": {
-        "embedding": 38.75,
-        "retrieval": 52.58,
-        "generation": 1897.1,
-        "total": 1988.58
+        "embedding": 34.64,
+        "retrieval": 20.59,
+        "generation": 2656.49,
+        "total": 2711.91
       },
       "tokens": {
         "input": 1212,
-        "output": 32
+        "output": 26
       },
-      "cost_usd": 0.000201,
+      "cost_usd": 0.0001974,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "context_precision": 0.0,
@@ -516,18 +516,18 @@
       "abstained": true,
       "expected_abstain": false,
       "abstention_correct": false,
-      "latency_s": 1.326,
+      "latency_s": 2.076,
       "timings_ms": {
-        "embedding": 29.13,
-        "retrieval": 49.01,
-        "generation": 1243.99,
-        "total": 1322.33
+        "embedding": 33.79,
+        "retrieval": 23.97,
+        "generation": 2011.93,
+        "total": 2069.9
       },
       "tokens": {
         "input": 1045,
-        "output": 101
+        "output": 192
       },
-      "cost_usd": 0.00021735,
+      "cost_usd": 0.00027195,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "context_precision": 0.5,

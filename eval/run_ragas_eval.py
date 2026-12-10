@@ -40,6 +40,23 @@ Return ONLY valid JSON with keys:
 """
 
 
+SCORE_KEYS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall", "answer_correctness")
+
+
+def _parse_scores(raw: object) -> dict | None:
+    """The judge occasionally wraps its JSON in a list; normalise and validate it."""
+    if isinstance(raw, list):
+        raw = next((x for x in raw if isinstance(x, dict)), None)
+    if not isinstance(raw, dict) or not all(k in raw for k in SCORE_KEYS):
+        return None
+    try:
+        out = {k: float(raw[k]) for k in SCORE_KEYS}
+    except (TypeError, ValueError):
+        return None
+    out["reason"] = str(raw.get("reason", ""))[:500]
+    return out
+
+
 def judge_with_gemini(client: httpx.Client, item: dict, rag_resp: dict) -> dict:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY not set for automated evaluation judge")
@@ -74,10 +91,13 @@ def judge_with_gemini(client: httpx.Client, item: dict, rag_resp: dict) -> dict:
         resp.raise_for_status()
         try:
             txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(txt)
+            parsed = _parse_scores(json.loads(txt))
+            if parsed is not None:
+                return parsed
         except (KeyError, IndexError, json.JSONDecodeError):
-            time.sleep(2.0 + attempt)
-            continue
+            pass
+        time.sleep(2.0 + attempt)
+        continue
     raise RuntimeError("Gemini judge failed after retries")
 
 

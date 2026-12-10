@@ -164,6 +164,27 @@ def ensure_collection(client: QdrantClient, collection_name: str) -> None:
     client.create_payload_index(collection_name, "doc_hash", models.PayloadSchemaType.KEYWORD)
 
 
+def _wait_collection_ready(client: QdrantClient, collection_name: str, timeout_s: float = 60.0) -> None:
+    """A freshly created collection's shard replicas need to become active on every peer
+    before it accepts writes; otherwise upserts fail with 'not enough active replicas'."""
+    deadline = time.time() + timeout_s
+    last: object = None
+    while time.time() < deadline:
+        try:
+            info = client.get_collection(collection_name)
+            status = str(info.status).lower()
+            if status.endswith("green"):
+                return
+            last = status
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+        time.sleep(1.0)
+    logger.warning(
+        f"Collection {collection_name} not green after {timeout_s}s (last={last}); proceeding",
+        extra={"event": "collection_ready_timeout"},
+    )
+
+
 def _extract_pdf_pages(pdf_bytes: bytes) -> list[tuple[int, str]]:
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     pages: list[tuple[int, str]] = []
@@ -291,7 +312,18 @@ async def _ingest_bytes(
                         },
                     )
                 )
-            await asyncio.to_thread(client.upsert, collection_name=collection, points=points, wait=True)
+            for attempt in range(1, 5):
+                try:
+                    await asyncio.to_thread(client.upsert, collection_name=collection, points=points, wait=True)
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    if attempt == 4:
+                        raise
+                    logger.warning(
+                        f"Transient upsert failure for {file_name} batch {i // batch_size} (attempt {attempt}): {exc}",
+                        extra={"request_id": request_id, "event": "upsert_retry", "error": str(exc)},
+                    )
+                    await asyncio.sleep(2.0 * attempt)
 
         status = "updated_version" if existing_hash else "indexed"
         INGESTION_DOCS_TOTAL.labels(status=status).inc()
@@ -390,6 +422,13 @@ async def run_ingest(req: IngestRequest) -> IngestResponse:
     files = sorted(p for p in target_dir.iterdir() if p.is_file())
     collection = req.collection_name or DEFAULT_COLLECTION
     sem = asyncio.Semaphore(INGESTION_WORKERS)
+
+    # Create the collection once, before the workers start, and wait until its shard
+    # replicas are active on every peer. Concurrent first-writes to a brand-new
+    # distributed collection otherwise fail with 500 "not enough active replicas".
+    client = await asyncio.to_thread(_get_qdrant_client)
+    await asyncio.to_thread(ensure_collection, client, collection)
+    await asyncio.to_thread(_wait_collection_ready, client, collection)
 
     async def _worker(file_path: Path) -> IngestFileResult:
         async with sem:
