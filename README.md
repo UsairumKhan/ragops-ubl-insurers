@@ -103,6 +103,7 @@ pytest tests/test_unit.py -v
 ```
 
 ## 6. Creating & Pushing the GitHub Repository
+A guide to help setup the repository for you to test.
 ```bash
 git init
 git add .
